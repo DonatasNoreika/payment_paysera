@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Vienas mokėjimo būdas: pirkėjas banką ar kortelę pasirenka Paysera puslapyje. -->
+    <record id="payment_method_paysera" model="payment.method">
+        <field name="name">Paysera (bankai, kortelės)</field>
+        <field name="code">paysera</field>
+        <field name="sequence">15</field>
+        <field name="active">False</field>
+        <field name="image" type="base64" file="payment_paysera/static/src/img/paysera_method.png"/>
+        <field name="support_tokenization">False</field>
+        <field name="support_express_checkout">False</field>
+        <field name="support_refund">none</field>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.EUR')])]"/>
+    </record>
+
+</odoo>
